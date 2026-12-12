@@ -808,7 +808,7 @@
 
   /**
    * 构建文章正文区块。
-   * 支持 p / h3 / quote / list 四种结构；全部使用 textContent，杜绝 HTML 注入。
+   * 支持 p / h3 / quote / list / image 五种结构；全部使用 textContent，杜绝 HTML 注入。
    * @param {Array} blocks 区块数组
    * @returns {DocumentFragment}
    */
@@ -832,6 +832,25 @@
           list.appendChild(createElement('li', '', item));
         });
         fragment.appendChild(list);
+      } else if (block.type === 'image') {
+        var figure = createElement('figure', 'article-figure');
+        var image = createElement('img', 'article-figure__image');
+        image.src = block.src || '';
+        image.alt = block.alt || '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        if (block.width) {
+          image.width = block.width;
+        }
+        if (block.height) {
+          image.height = block.height;
+        }
+        figure.appendChild(image);
+
+        if (block.caption) {
+          figure.appendChild(createElement('figcaption', 'article-figure__caption', block.caption));
+        }
+        fragment.appendChild(figure);
       }
     });
 
