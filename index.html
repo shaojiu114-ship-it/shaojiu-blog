@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!--
+  文件名称：index.html
+  文件作用：个人博客的页面骨架与全部静态内容（首页、关于、文章列表、联系方式、文章弹层）。
+  说明：
+  1. 本站是纯静态站点，无需数据库、无需构建工具，双击即可打开，也可部署到任意静态托管平台。
+  2. 示例姓名、邮箱、社交账号均为占位资料，请统一到 js/config.js 中替换。
+  3. 为保证安全，本页不使用内联脚本、内联样式、第三方统计或远程字体。
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="shaojiu的个人博客">
+  <meta name="author" content="shaojiu">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f5fa" id="theme-color-meta">
+
+  <!-- 社交分享信息（不依赖第三方脚本，仅提供基础元数据） -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="SHAOJIU NOTES ">
+  <meta property="og:description" content="一名普通学生的自我介绍、技术笔记与生活记录。">
+
+  <!--
+    内容安全策略（CSP）：
+    - 只允许加载本站同源资源，阻止外部脚本、样式、字体和网络请求，降低 XSS 与供应链风险。
+    - 追加 file: 是为了兼容“直接双击 index.html”的本地打开方式。
+    - 部署到服务器后，建议再通过 HTTP 响应头配置一份更严格的 CSP，详见《部署说明.md》。
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+
+  <title>shaojiu的个人博客</title>
+
+  <!-- 站点图标：本地 SVG，不请求外网 -->
+  <!-- 带版本参数，避免浏览器继续使用缓存的旧图标 -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body>
+  <!-- 键盘用户可跳过导航，直接进入正文 -->
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <!-- 页面背景装饰，纯 CSS 绘制，不参与无障碍树 -->
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <!-- ==================== 顶部导航 ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-shell">
+      <!-- 品牌区：点击回到首页 -->
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy">
+          <strong data-bind="brand">烧酒笔记</strong>
+          <small data-bind="brandEn">LIN ZHIYUAN · NOTES</small>
+        </span>
+      </a>
+
+      <!-- 桌面端与移动端共用导航；移动端由按钮控制展开 -->
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#home" class="nav-link is-active" data-nav="home" aria-current="location">首页</a>
+        <a href="#about" class="nav-link" data-nav="about">关于</a>
+        <a href="#posts" class="nav-link" data-nav="posts">文章</a>
+        <a href="#contact" class="nav-link" data-nav="contact">联系</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- 深浅色主题切换；图标由 CSS 根据 data-theme 显示 -->
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button"
+                aria-label="切换深色模式" aria-pressed="false" title="切换深浅色主题">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+          </svg>
+        </button>
+
+        <!-- 移动端菜单按钮；aria-expanded 会随状态更新 -->
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ==================== 首屏：自我介绍 ==================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-bind="availability">welcome！</span>
+          </p>
+
+          <h1 id="hero-title">
+            你好，我是<br>
+            <em data-bind="name">烧酒</em><span class="accent-dot">。</span>
+          </h1>
+
+          <p class="hero-role" data-bind="role">一个学生，学习很多东西ing</p>
+
+          <p class="hero-lead" data-bind="heroIntro">
+            我写代码，也写文字。喜欢把复杂的技术讲得简单一点，把普通的日子过得具体一点。
+            这里是我的数字客厅，欢迎随便坐坐。
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button--primary" href="#posts" data-scroll-link>
+              读读我的文章
+              <span class="button-arrow" aria-hidden="true">↓</span>
+            </a>
+            <button class="button button--ghost" type="button" data-copy="email">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              复制邮箱
+            </button>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>坐标</dt>
+              <dd data-bind="location">CHINA· UTC+8</dd>
+            </div>
+            <div>
+              <dt>经验</dt>
+              <dd data-bind="experience">？？？</dd>
+            </div>
+            <div>
+              <dt>最近</dt>
+              <dd data-bind="currentFocus">在做自己的小项目</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 右侧人物卡片：使用本地 SVG 插画，避免额外网络请求与肖像权风险 -->
+        <div class="portrait-area">
+          <div class="portrait-card">
+            <div class="portrait-top">
+              <span>HELLO.WORLD</span>
+              <span aria-hidden="true">© 2026</span>
+            </div>
+            <div class="portrait-media">
+              <img src="assets/avatar.svg" width="520" height="560"
+                   alt="烧酒的插画头像：山田凉嘻嘻" decoding="async">
+            </div>
+            <div class="portrait-bottom">
+              <span data-bind="name">烧酒</span>
+              <span data-bind="englishName">SHAOJIU</span>
+            </div>
+          </div>
+
+          <!-- 悬浮信息卡，属于装饰性内容 -->
+          <div class="floating-note" aria-hidden="true">
+            <span class="floating-note__dot"></span>
+            <span>正在构建<br><strong>新的作品</strong></span>
+          </div>
+
+          <div class="floating-stamp" aria-hidden="true">
+            <span>OPEN TO</span>
+            <strong>GOOD<br>IDEAS</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首屏底部滚动提示，仅作视觉引导 -->
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 关键词滚动条 ==================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>写代码</span><i>✦</i><span>写文字</span><i>✦</i><span>记录生活</span><i>✦</i>
+        <span>持续学习</span><i>✦</i><span>保持好奇</span><i>✦</i><span>认真生活</span><i>✦</i>
+        <!-- 复制一份，保证无缝循环 -->
+        <span>写代码</span><i>✦</i><span>写文字</span><i>✦</i><span>记录生活</span><i>✦</i>
+        <span>持续学习</span><i>✦</i><span>保持好奇</span><i>✦</i><span>认真生活</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ==================== 关于我 ==================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="section-label"><span>01</span> ABOUT ME</p>
+          <h2 id="about-title">不只是一个<br>写代码的人。</h2>
+          <p class="section-intro">比起“科技宅”，我更愿意先聊聊我如何看问题、如何做事。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p class="about-lead">
+              我是烧酒，一个普通的人。欢迎聆听我的故事
+            </p>
+            <p>
+              学习之外，我靠阅读和写作整理思绪，靠徒步和咖啡恢复电量。这个博客是我公开的笔记本：
+              记录技术方案，也记录那些不适合发在朋友圈里的、更长的想法。
+            </p>
+            <p>
+              如果你正在寻找一个能一起把想法落地的人，或者只是想聊聊某个有趣的问题，欢迎给我写信。
+              我通常会在 24 小时内回复。
+            </p>
+
+            <blockquote class="about-quote">
+              “把复杂的事讲简单，把走过的路写下来。”
+            </blockquote>
+          </div>
+
+          <aside class="profile-panel" data-reveal aria-label="个人速览">
+            <div class="profile-panel__head">
+              <span class="eyebrow">QUICK PROFILE</span>
+              <span class="profile-index" aria-hidden="true">01</span>
+            </div>
+
+            <dl class="profile-list">
+              <div>
+                <dt>坐标</dt>
+                <dd data-bind="location">CHINA · UTC+8</dd>
+              </div>
+              <div>
+                <dt>身份</dt>
+                <dd>学生党</dd>
+              </div>
+              <div>
+                <dt>学习节奏</dt>
+                <dd>理性讨论</dd>
+              </div>
+            </dl>
+
+            <div class="skill-block">
+              <p class="skill-title">常用工具</p>
+              <ul class="skill-list" aria-label="常用技术">
+                <li>HTML / CSS</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>Vue</li>
+                <li>React</li>
+                <li>Node.js</li>
+                <li>Figma</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 时间线：用最少的文字交代经历 -->
+        <ol class="timeline" aria-label="个人经历时间线">
+          <li data-reveal>
+            <span class="timeline-year">2012</span>
+	<h3>落地中国福建（</h3>
+	<p>神的诞生（划）</p>
+          </li>
+          <li data-reveal>
+            <span class="timeline-year">2025</span>
+            <div>
+              <h3>开始看孤独摇滚（）</h3>
+	<p>这期神了</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="timeline-year">NOW</span>
+            <div>
+              <h3>持续创作与连接</h3>
+              <p>维护博客与作品集，寻找同好。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 文章列表 ==================== -->
+    <section class="section posts" id="posts" aria-labelledby="posts-title">
+      <div class="container">
+        <div class="section-heading section-heading--row" data-reveal>
+          <div>
+            <p class="section-label"><span>02</span> WRITING</p>
+            <h2 id="posts-title">最近写下的东西。</h2>
+            <p class="section-intro">技术、生活与一些还没想清楚的念头。点击卡片即可阅读全文。</p>
+          </div>
+          <p class="post-total" aria-hidden="true"><span id="post-total-number">06</span><small>POSTS</small></p>
+        </div>
+
+        <!-- 筛选与搜索工具栏 -->
+        <div class="post-toolbar" data-reveal>
+          <div class="filter-group" role="group" aria-label="按分类筛选文章">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-button" type="button" data-filter="技术" aria-pressed="false">技术</button>
+            <button class="filter-button" type="button" data-filter="生活" aria-pressed="false">生活</button>
+            <button class="filter-button" type="button" data-filter="思考" aria-pressed="false">思考</button>
+          </div>
+
+          <div class="search-box">
+            <label class="sr-only" for="post-search">搜索文章标题、摘要或标签</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="post-search" type="search" placeholder="搜索文章…" autocomplete="off"
+                   maxlength="60" spellcheck="false" aria-controls="post-list">
+            <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+          </div>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite" aria-atomic="true"></p>
+
+        <!-- 文章卡片由 js/app.js 根据 js/config.js 中的数据安全生成 -->
+        <div class="post-grid" id="post-list"></div>
+
+        <!-- 无 JavaScript 时的保底提示 -->
+        <noscript>
+          <div class="empty-state">
+            <h3>需要启用 JavaScript</h3>
+            <p>文章列表与阅读弹层依赖 JavaScript。请在浏览器设置中启用后刷新页面。</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ==================== 联系方式 ==================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div class="contact-copy">
+            <p class="section-label section-label--light"><span>03</span> CONTACT</p>
+            <h2 id="contact-title">一起聊聊，<br>或者一起做点事。</h2>
+            <p>
+              远程协作、技术咨询、内容共创，或者只是分享一本好书，都可以。
+              邮件是最好的方式，我通常会在 24 小时内回复。
+            </p>
+
+            <div class="contact-actions">
+              <button class="button button--accent" type="button" data-copy="email">
+                复制邮箱地址
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <p class="contact-hint">
+              <span aria-hidden="true">●</span>
+              本站不收集任何访客数据，复制操作只发生在你的浏览器本地。
+            </p>
+          </div>
+
+          <div class="contact-side">
+            <div class="contact-card">
+              <p class="eyebrow">FIND ME ONLINE</p>
+              <!-- 社交渠道由 JavaScript 根据配置生成，链接均使用安全的新窗口打开方式 -->
+              <ul class="channel-list" id="contact-channels"></ul>
+            </div>
+
+            <div class="contact-card contact-card--note">
+              <p class="eyebrow">PREFERRED TOPICS</p>
+              <ul class="topic-list">
+                <li>写作、阅读</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#home" aria-label="回到首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <strong data-bind="brand">烧酒笔记</strong>
+            <small>STAY CURIOUS · STAY KIND</small>
+          </span>
+        </a>
+        <p>用deepseek辅助搭建</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#about">关于</a>
+        <a href="#posts">文章</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="footer-meta">
+        <p>© <span id="current-year">2026</span> <span data-bind="name">烧酒</span>. All rights reserved.</p>
+        <p class="footer-privacy">无跟踪 · 无广告 · 无第三方请求</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮，滚动到一定距离后由 JavaScript 显示 -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <!-- ==================== 文章阅读弹层 ==================== -->
+  <div class="modal" id="article-modal" hidden>
+    <div class="modal-backdrop" data-close-modal aria-hidden="true"></div>
+
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true"
+         aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-head">
+        <span class="modal-category" id="modal-category">技术</span>
+        <button class="modal-close" id="modal-close" type="button" aria-label="关闭文章" data-close-modal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-scroll">
+        <article class="article">
+          <h2 id="modal-title"></h2>
+          <div class="article-meta" id="modal-meta"></div>
+          <ul class="article-tags" id="modal-tags" aria-label="文章标签"></ul>
+          <div class="article-body" id="modal-body"></div>
+        </article>
+
+        <div class="article-foot">
+          <p>感谢你读到这里。若想继续聊，欢迎来信。</p>
+          <button class="button button--ghost button--small" id="copy-article-link" type="button">
+            复制文章链接
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 操作反馈提示；aria-live 让读屏软件也能收到复制结果 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 脚本顺序：先加载数据配置，再加载交互逻辑 -->
+  <script src="js/config.js?v=4"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

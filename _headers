@@ -1,0 +1,16 @@
+# ============================================================
+# 文件名称：_headers
+# 文件作用：为支持该格式的静态托管平台（Netlify、Cloudflare Pages 等）
+#           补充安全响应头。GitHub Pages 不会读取本文件，但不影响站点运行。
+# 注意：部署到 HTTPS 站点时使用；本地 file:// 打开不会读取此文件。
+# ============================================================
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: public, max-age=600
