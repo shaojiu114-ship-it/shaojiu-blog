@@ -39,6 +39,30 @@
         href: 'mailto:shaojiu114@gmail.com',
         initial: '@',
         external: false
+      },
+      {
+        id: 'bilibili',
+        label: '哔哩哔哩',
+        handle: 'UID 3747577824544772',
+        href: 'https://space.bilibili.com/zh-Hans/3747577824544772?spm_id_from=333.1007.0.0',
+        initial: 'B',
+        external: true
+      },
+      {
+        id: 'github',
+        label: 'GitHub',
+        handle: '@shaojiu114-ship-it',
+        href: 'https://github.com/shaojiu114-ship-it',
+        initial: 'GH',
+        external: true
+      },
+      {
+        id: 'facebook',
+        label: 'Facebook',
+        handle: '个人主页',
+        href: 'https://www.facebook.com/profile.php?id=61592327235891',
+        initial: 'FB',
+        external: true
       }
     ],
 
