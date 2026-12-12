@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  文件名称：assets/favicon.svg
+  文件作用：浏览器标签页图标，山田凉配色纯蓝色正方形。
+  说明：只保留一个 64×64 的纯色矩形，不含圆角、文字、装饰或外部引用。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#2E6FD9"/>
+</svg>
