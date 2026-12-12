@@ -1917,6 +1917,28 @@ html[data-theme="dark"] .modal-category {
   line-height: 1.7;
 }
 
+/* 文章内配图：宽度自适应，图片本身按原始比例缩放 */
+.article-figure {
+  margin: 32px 0;
+}
+
+.article-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.article-figure__caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+}
+
 .article-foot {
   display: flex;
   max-width: 680px;
